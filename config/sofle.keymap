@@ -22,7 +22,8 @@
 //
 // Capas: BASE(0) · SYM(1, pulgar derecho) · NAV(2, pulgar izquierdo)
 //        FUN(3, SYM+NAV a la vez) · GAME(4, toggle FUN+Y) · NIX(5, toggle FUN+U)
-// GAME y NIX se salen con su tecla &to 0 (pulgar) o FUN+Q.
+//        SDTD(6, toggle FUN+I)
+// GAME, NIX y SDTD se salen con su tecla &to 0 (pulgar) o FUN+Q.
 
 #define BASE    0
 #define SYM     1
@@ -30,6 +31,7 @@
 #define FUN     3
 #define GAME    4
 #define NIX     5
+#define SDTD    6
 
 // Mano izquierda / derecha + pulgares de ambos lados. Los home-row mods solo
 // se activan como modificador si la otra tecla está en la mano contraria o en
@@ -185,7 +187,7 @@
             display-name = "fun";
             bindings = <
 &trans        &kp F1        &kp F2        &kp F3         &kp F4        &kp F5                          &kp F6        &kp F7     &kp F8  &kp F9  &kp F10  &kp F11
-&trans        &to BASE      &none         &trans         &trans        &trans                          &tog GAME     &tog NIX   &trans  &trans  &trans   &kp F12
+&trans        &to BASE      &none         &trans         &trans        &trans                          &tog GAME     &tog NIX   &tog SDTD  &trans  &trans   &kp F12
 &bootloader   &bt BT_SEL 0  &bt BT_SEL 1  &bt BT_SEL 2   &bt BT_SEL 3  &bt BT_SEL 4                    &out OUT_TOG  &trans     &trans  &trans  &trans   &bootloader
 &trans        &kp C_PREV    &kp C_PP      &kp C_NEXT     &kp C_MUTE    &trans        &trans    &trans  &trans        &trans     &trans  &trans  &trans   &bt BT_CLR
                             &trans        &trans         &trans        &trans        &trans    &trans  &trans        &trans     &trans  &trans
@@ -245,6 +247,32 @@
             sensor-bindings =
                 <&inc_dec_kp C_VOL_DN C_VOL_UP>,
                 <&inc_dec_kp LG(LC(LEFT)) LG(LC(RIGHT))>;
+        };
+
+        // SDTD: toggle (FUN + I) — 7 Days to Die con los binds por defecto
+        // del juego. Solo &kp planos (sin hold-taps) y todo en la mitad
+        // izquierda (la derecha, a &none, queda libre para el ratón). WASD
+        // desplazado una columna (D en posición de F), como en GAME.
+        //   Fila 0: barra rápida 1-6 · Fila 1: 7 Tab(fabricar) N(habilidades) W E(interactuar) R(recargar/coger todo)
+        //   Home: Shift(correr) C(agacharse mantenido) A S D F(linterna)
+        //   Fila 3: 8 9 0 O(misiones) B(personaje) G(soltar objeto)
+        //   Pulgares: salir a BASE · M(mapa) · Esc(menú) · Espacio(saltar) · Ctrl(agacharse/sigilo conmutado)
+        // Ratón: clic izq = atacar, dcha = apuntar/colocar, rueda = ranura de la barra.
+        // Encoders: ambos volumen.
+
+        sdtd_layer {
+            display-name = "7dtd";
+            bindings = <
+&kp N1          &kp N2     &kp N3  &kp N4  &kp N5  &kp N6                     &none  &none  &none  &none  &none  &none
+&kp N7          &kp TAB    &kp N   &kp W   &kp E   &kp R                      &none  &none  &none  &none  &none  &none
+&kp LEFT_SHIFT  &kp C      &kp A   &kp S   &kp D   &kp F                      &none  &none  &none  &none  &none  &none
+&kp N8          &kp N9     &kp N0  &kp O   &kp B   &kp G      &none    &none  &none  &none  &none  &none  &none  &none
+                           &to 0   &kp M   &kp ESC &kp SPACE  &kp LCTRL &none  &none  &none  &none  &none
+            >;
+
+            sensor-bindings =
+                <&inc_dec_kp C_VOL_DN C_VOL_UP>,
+                <&inc_dec_kp C_VOL_DN C_VOL_UP>;
         };
     };
 };
